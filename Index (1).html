@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <!-- Etiquetas iOS pedidas. OJO: Apps Script ignora las <meta> escritas aquí dentro;
+       las que de verdad cuentan se añaden en Codigo.gs (doGet) o en el "envoltorio"
+       opcional (Envoltorio_GitHub.html), que es donde funcionan el título y el icono. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dueto">
+  <meta name="theme-color" content="#0D0D0D">
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAJ/UExURRQUFBYYFBkbEx0iEyAmEyIrEiYwESg0ES07EDJDEDVIETZKDzhNDzxTDj9YDkFbDkVhDUhmDUtrDE9wDFF0DFV6C1h+C1uDCl6ICmGMCWWTCWiXCWqbCG6hCHClCHGmB3SrB3mzBn25BoC9BYTDBYfIBYnLBIzQBJrmAqT2Aan+AJLZBRYUGRcYGBocGx0iGaDtBBgWHSIrGykyMmRjZ7OztdjS7+vr7fv6/ik0LBoXITY4OvLy9BsaJIuLjR0aKjc2QSAbLiEcM/j2/iQdO1J1FU9wF0trF0djGUFbFj5WGDxTGzdLGyQiOzJDGygeQS07HCkgREJcHSsiSzA/GywiUigzHDAkVEJZJTlNIz9YITxTITIlWzUoXTZJIzNEJDYoYTA+Jy06IzgpZTgmazoqayk0Iz0rczJCKUAudiYwJSQrJEEtevTy/i06K0IwfUUxgyEmJTwpeUgxhkkziyIjMyQrKyo1M001k041mR4hJ1A2l1A2myEkK1E4nCUrMyguNFE3oFQ5o/Ht/ygtO1Y6qVg8rFs9syYqOo7QDF0+uV1AtnirFigqQh8hMF9AvGBAvVVvKWE/vyUjQ2E/wGJCw4K7EigmR2VDyh4ZM2hEzmdF0GeMJGeQHWtI1u3p/yQcRCYcSywiWmtG2G1I3CgeTCkcUy4hYycbUCsdWy8gaiEXPEYwiHBH4W9K4C4eYzMkYzMia3FK4+fi+0MugjAfZS8faDEfbDQidMS18zIfcnRM6+rm/q6d44h3uzUienxY5TYefDkkezYjgYpu3WhQsEYviDYfgDkjgzsiizgldD0jk3BN1j4kmEAjlkAinEEmoGlF0iMXRh4XNRwXL9Da6ToAAAAHdElNRQfqDBAQFi9FjQMkAAAb2klEQVR42r3ciX9PV94H8J9WeSxlylhrL1WG6CO0SdUYkSpi7W9STBNCEpkQW4ImLbEvpSSlanseTWQhKVnFbjKio6RT9XTmD3pe3+Wc8z3n3l/uNY1+X0N+UjPz7uf1vefee5ZEIp1TXbBeonqZqmvXV7C6devWvXv37v8F1aNHjx49e/bs1atX7969X9XVp09fUX36mH/Su3evnj179OgB/2X4X+nW7ZVXOsnshzZmL9mILW3fvn1/9ztjZ3Yvi92tW2ehLfNLHZiBrMV9NNSnBJzZWt0pYkbb5pdds0PuI72vuWXgokeUuvNi9nS0MZuYoTGQrMWM7GeXkSt2r17cIt27d++cpP062mN2yErMzP79f6+qf38jR3YfR90pQUc8Zm4ObVYxS7IWG66s/uxWYZsW6Rx0rKB1P5OZYu6jyQY8wFsaTmxL3Rnt4RO03RwyZ0nuL8ADsQZBDRw40MAd9QtEe5pD5axj7tevnxaTdTD8Gjx4MPyOcmYrdR+j7gSxhRZB+5tdMoGphmDRZ/iXGKjZtrrT0LGD9jP3J/JABg/xFsnBbamhrTsD3aXjoKGhhRm72SKjcSjU66+//vpQKobbahz5evbo0bnol52hwzSHMauYicxg4A7TRXbOe5BX/evRETdpGqPt5nDMAwYMUGQUD/MpgAN7kK3u3btT0O512NUNmprDMg/kvjDi4VAjRowYgR904I6a2rrzzao7nKBhrBNmjFmTiTtiJBXTOW6tfu01apAXgfZ0h2gOkTPETGQUjxw5ShbKia3U/XWD9HrB3SGCxuYQ5qFDiQxihI42pdzDpdo0SCehrXu43R3S3E+YMebhLB7tLXAjG9SDB4oG6Vy0ubP4Bm2bIWYiE3KMLMMGNVyNpKaofxt0H74KAa36GXPW5jFjxrxhyrBHjuCoVYNA1L9a7KK7Omgc73RH08ChzYAW5LFUgj1qlIy6/2+HNi3tdMdw2zxWFLJRraPW/fGbokV34MgxfMQIag40j3VKq3XUqj/6dH5Px0D3tdGvv24FzeZxY8eNGzfOVuuoRX90Cjlk0jhI65bWHa3M40wxG9Q4gCCabosvBP1yR+gBNjqWmdlvvDFG9odp6l+PjjwH+vdi8Bhugh7L6DepjJqjFk3dOWjvA1MAevBgu6VF0G++KdiqrXHUU/1BV+Jvie5n0MNctDCPJ7ZuEIUerK7EzkC7/dH1udBjNBq8XEqt0cOGmjt5376dj+YpD3xgAnSv3p5xWraHH5o7BLvaNPWgQS8Q3dVC93TRzoUYO2mK2roSXzSa+0M9MOnbuHf0YLQwS/UYcXtRw0dnobsE3l0UevB/gB7e6WjPFEKHd5eBnpuLH3q8ROPwMaRT0T6TNYHDx5ChPHyYmwuoY6Jle7z2QtB+VyI29YCR496aMHHihLfGjxnmcyW+KbPWI/Vvi3ajHjx+oqg/jPbeXeC+Ise8F4gOfmTq9eqrr/7eIkO9Ncr0h4kawn5zvL6Tv+Ht6U5CR/ya2u6PoRMmemrCWPfp401R+unjBQ15vjMf3WR/DJ/oW+N97i8Oeszo3wjN/WFmPkZOjFHjrdeAceapyTzmee+ILxJt+mPIxJg1NubLi3jKGzn8BdzGIx2PH30nxEZPGG2/CYx1zfIp7wWjrfFj3MQO6i3zcivV4t12lHye7rA9JkHRp0Cx36Anxo9+EzusMe4ruTuLYM189I+V9CSHHyblLl0mT+7y0ktxPv0xtmP0WyNiqfUcwnAzePi8uRBwklsd/it00WoO27kUe08MqFFSbdxqakxMjPF6gH6xjcF19fxvMMn8O0yaFBHouDjPMvPgIPRYd0bPnoWkiVNxHSo0xxlk1rHLr/BJoOPi4uxLcXQQ+g9mHhKne92JU5/JPNXFocB+LTNpUhdRgJ4yRUb9hyD0W2pm3Z2lHu2dNnWTfm61hsPWicmTkczoKVOm6BX9t4PQE4ZZanKb5QAOeoicoP4PyaomY1MjerJKmtRTOOoJQeiJtFY0cqTPKsYoDlq3tEL/GjPBJ0+KTJ5MWYuoGR1onqjWizyLL7RaNAwuQ3v9ws/83z7VYXdPprLQxA6D1qtcallOrW+hebhYvuivJtVDgAPpxiz6o2vXrlNfeSUEWi10DXdXE0fq1S01dqjli/Bir3xy/LTp77ybkPDuO9OnJU6mvrajnvpKCLSzCjqSwLT+KYPWa3KRGOL3RMVyT5ueIGr6NMzbjnrq1GC0WQhVy82qhvPip1jcoiU5L/m9WGW7Z1hkZM+AtOUA0rVrGLRYch6mlvVHmGV9T9C9Izb5vaDSf3Pa+wmeen+aJ+quwehBzn4EkpsNFDR0yMXxiC95JpX6OtML/2OCb/0xTqCBHSLpgYO87GG22dk8ETFmG+xXxh3DnJDwRws9pWuIpPXmD2S7G2ywoWHokLsQJoUm6/Tfe29aQsya5kQdAm222QxRO5mohrLZ3aUSkWQtm+WWDf/T+7HR78+Is9TBaN6DpTeNDR3qbr5ydoz1jHhTnhWzFHp6Qgc1ffLzonlPk+9eN9p5hVeh7g5EhxMb+LSEDmuaFXUw2mx4k1sKzd68AZ7tYhGrM5RstreEe3rHaDvqEGh3a6GoQcb8Gu3u7d27Z8+Ilzx79uwkp2YnJRn5jDkdo+ckyqiD0WITJ++Q5e2m8GuQtd9U7cvT6JhiiQd4QHc4/RGMlvs4hXuQ2iVr75HtReiZYclc04PQ0+OEOgSadsz28+xLHqD39fYzW79x26YwO+JkXTb6nSD0O3FCHQYtt1MD/ANZcz/88MMP581TzYFoGbOXaxX/03eD0O8+H1rsAp87d+7cDz7wM8+bP3/BgpSFC2krsidm9C2C0lrxOSkpaU4Q+v24OMMOgwb2vHkfYs2da+TwyTYvXLiY0F4y1xJVNj3InJAgzCHQKQvmz58/D+pDVSSfS39A8vz5KSmAXry4x9KlEdcMsiVLli2DX6qW0DdI/hzoKaGSTlkAamIbt655hF6QQkEjWpoBlZwstHaBPFTSM+Pi4mbODJv0wpQFkm3D4c8fffTR/JQFxoxoNlvkqFsq82VLEhLmzJkzR/5On9R3EhL4kSBkTy9cmKLY2i3qI6gUnfOfCW2Z/cWWfI4ojU5QnwQa1WHQxE75iMprTtFmDHppxJi5mS1yKpQDd27ansFkToImx8XFhUMvTMH6yJQO2TIvBvPHEWk2Kaempi63y9jnBJZIOgR68WLBlm6oFUhOWSnNH0eMGWIm1vKY9XzomSHRNtvIV6xY8Rf44ycrUbx48Z8Z7TUTL80tlfjzoGfODIlmOIo/ofrLJ6pWrlxpmQmNZm6NVAVOd0rDnws9Mxi9dLFmr1z5ibdWrly5atWq1atXKzOipZlCBmSGUxoejJbvlCHQS5G9etWqVatWYnnIq6HWLF26Fs2AdsxARmWmLA1PSwuDnvV86KV/XowuAde1is1rtXkqopWZWiNdgbNUZWdlZbE8PT09FHpWePS6tWsh7NWGLeSKvHrN2rVr165D89RIkrkGsTUg5szMzOzs7Gz06g8aHozG97LQ6I+XLgXQ2jUSLcuYFRqaY5ljBiJgc0whneBh0LN12CHQH69bK9TI/usq/rgazWvQTOipiE4W/YwxY77Gm5sr5NlZWcFoeJlU6hDtAcVsdP9VFPxhtSKvW7d+/YYNiF6yxDJDKzA2Ly8vD3+Dr7nsJvTGOXM2bty4ET/QN/BPCp00W7VIMHr9OsFeu2bNX50iMpsJLZqDzBhyrrJaRXCjpC+STF+TtHpWGPT69UK9adOmNRK+ZtOmTZvIjGRKeonXzOLNm7fo2qzhOXaysdBKHYzesGE9u8lMbF34jXXGvJXQNNjBNSjMAmzJ8/M3BlayUIdBI3vdusR1iYmb/CoxMXFdIps3bN06NaKChvFZm5W4QJdwh0ALdTg0hp2I5WtOFOatWyOiOWB0RrMSb5Ol5cHoRUIdEt0B2zJbaB44tNkGG3goNDybb2d2MHrrhq0bNmzYsUOjExMTP/008VMq/sb69et37NiwFc1bI9TR2BzZWdlsZnKhrqLCwkIFD0YvSV6UvGg7TlyGQW/dCuYdO6TZVDx+J379DkBjfRbRQcOdm81KXKTr88+LihQ8BHqJyToUegdWPPkS4z/1otfj3yAzolPVyJGTg9dgAZKLiop2WlXE7mD0smXLklVfh0Dv2rVrF7F3JMar+vTTeMTTn+if7trFaB10lgq6wJCLZTG8MBQa1cmh0LuoduzYsXt3fHz8nni39sTvJrKF5tuKMWvx3n269u4leFEwOkpqDDssegeid8fv3o10UfRNVu9iNAedBc1hzBbYcu/fv3/jxo37seCr+QwFX2iGBF/wnwO9W9WePXso7gPx8Qf27OHv+qFVc4AZU0bmQVEML95vpbrf+uN+/HNUqEO3h2XGOnDgwAH4qtT09xDN5qycXL4IC4t2Fu/dy+JDphi+1wB90Jh4qlAHbgeagJTt27crNFP3wBf8xd/fTujPDBo7erM2E/nQoUOHTRF83779gbVcqAM3Xr1NZEYfOXIEAz6gCj4dQfP27Q4anqGpo43ZEmv4wYMh0EL9RRD6CyIj+sgRRlt15IhUAzpVBk0dXSzJR1UdPsbsYHSaUH8ZhP5yu6pFR45o9XFd9L3tYAb0iROffRbRlyF1tDYD8BhgS0qxSuAzukOg02gCDdRfBaE/YDEW+I47Bd9btGgR/bVdJ3YhOh26IydHB71XmQFcUlJaevLkyZMafiwEOj3NZD0jCJ2oyaA7ddxbpCb0iRMnZs0CtLgMOehDFHNpaenXp019Te5gdIZUf9Ox+RuLDHX8jB9bZX1i1q5ZEd0deSboQxizQ2Z3SWkItFSv6Bi9ghtj0SIAn4E6fvz4GV3Hj585deoUokF9YvuJEwqdo9AwdBwkcwk5z6pidwh0pqXuMOpv4CnWNrtlqZO2Y3ukpWfwnYW7A4KGnL+2yAYejM5C9XJWz+joIMOmRbRmhmJGp8qib506dWoRqU8knQM03cJp7Pi8mLrjaGmpIJ8/f/68YYdAazWOIR0MIF/hSs8pruiZM2fMqkkqr50oNqqTtp8DNF2HNHbgZXjo8LGjJcp8/uz5C6pYHozOzlZqWvP4n1jm/4WYNTkajZ6JpkZT7UJ19BRmnZy8KOncuXMRM0qb7jBmJl+8eJHdZ8+e/TawckKqwVxWVlamyHbG0o3oU4BOTmK029LUHEy+KOrChQuh0DnZ2ZmZGemoRvZXPn399ldELisrK3fAl3RpdbSM1MlJSQZNt0PqjhK4CMnM2oqKSs0ORufm5MD0qlTP8Iwh38woU+Ty8qpoNLXaBQs2osvKypKTzyVbaBzwdHfA5UfmioqKysrKyoqKigpkB6PzcnOySZ2m1dEVFvubFYJcXqXIl3zKZI3q5KSkSBq+tNAorbsDm4PMCBZ18WIINKtpuKb/y6qqJX/66ssv3p4w4e0vvvxKphytqqqGMuLLqi5d1uxotLyc0MlJER48AF1YtHMf3FmOYtBnwVzhmisrKsOhvepodBluxCgrkyFHo1XVV8BcU1NTo8C1WAxHdfWVKkSXfffdd98RGq7Dq9TSBw8fU0HrnK9R1RE7GL0lLy8P2lqr9XpvVZVBl5dXQaVSymCuqQcwmBsaGmrx9wZQ11yCv1Ou1ZH09MzsbDV44HXoBl13TVUdukOgt2DW/uqqJVXl2Mdw9UWRXF1zicj1EHBDIxR8amxsaKytvQz/0Kg5abgfKvRBhdZBX2tqgv9QNV27VtkcZG7esuU6RE3qdO4Qwa6qQnGVTa6vr69tablR22hXbX09NE51dfUVpY7Q4LFZDh6IxqDRfK1JF8ID0e8UQNRmCIE1UzPeVqmqrrbItfX1LS21jTdvgvQWFqJb6ush60sx0GrwOMlBQwPX1V0TaIS/E4S+XXAVG0SpoUPSltOgFk2VYNEY9ZjwzZs379xSdefWrTt3bja21Ndehr9UfUU1SARfWxhNj6VHvz599vxZFTSZ72IR+jbb7vGXe/fEn+DT/W0F2CB8MbIaegTd1dV+5JYWFN+5Y9C34E+oxg6prr5yha5FH3SpQJP5rqmmpqb7CndPfhXov21jNV+MDRkZaaxOFWo1YtTX1zcY8p1bt1p1oRvVlzFqbhCBLiQ0jHjYHRS0bb7bdLfp7833mHjPtzua9xUCWlyMSp12yahhUCZyS0tLS2Mji1tbH7S2MfnBgwcPWm+ZrHXUGl0g0GcVGoO+69bte833dHGH0Gf8/XZRYeG2gquAzjfqdFJT1XjI1BjkxHpIaFbfqGU1Rk1oGqbhDQAHD0RXVPgEjfV9c3PzveZ7337bDKXybabfm5v/sbOocNu2q1seQdR4MeJ4zWGnKTWQG1paqDOADErQ6vrhhx+0GqKuruGoAZ0dE13ni757m7HNQt3cfI/+NW4X7ywqwqi5QUjdkJHR0CDSrmlR5EaTMpEfqwL3gwet0Ne6QRidHQNdSWivGaNuxhZptj7hl3/sLd6JDYLo/FxWN1ClpaG8oQG8ojOoJYT4yeMnT8BN6puNNzBr6g+N3uKiL/J16IO+e19RmS3Qf9u3r7iYG+Q6tzWoGxvcammUMbdp8hNTjx8/hqyhQW6IqKk9cnXSByW6Lhaa1H51H2aDi4tEg/AQktWYlWmZ8XZHYwak3EbkJ049fiyirqn+VehY6vuHDh0UUT+6nrc5Lz+nPacd0LpHGhoayUy369bWNjAL8o8//vijVOtrsQb7Qw55HnRlbHSTr/r7w4cBvZei3nb10fXreDGiOivLeRSyyA8fC7AqVD/8wURN44eLtnu6Lib6btP3t13y7X8ePazUdC1efcSjNak7MHPMPzolozb9EcH5JXkhyptLR+gmh337+9OlBs1d/YjU7Tnt7e0YNsKz9HOcMT/xMyNbR637Qz57fO65jfvfXBT62rW/37+N8Nv3v//n6dOnS44eBfRBQGNXF0CD5KE6R6mxlBjMD5VZOX+i0miKWvSHfjQtUOjDJfDAdOGCfvboAI1vMjCvQNN8pSVHcYVDR32Vo85rJzW59VNca2tbm2lnJX769OlTwX7yRA0gN+AR1Yum52nrKS9W1ICuk+izp0+Xyv6gqB/htZifn9+u6tYt+BXT/PTpz1RKLfqjViSdnQ2vW/LNBV4RualjqPHJGt90K2KgYSEdoya0UQO8HXujDXpDtjOk/LOup6jm/qCmxgdUgXbeEfl1q87/8YPfvXAOx7SHuhIP0v2FRj3saksNUbe3cc5y2Pjpp5/tUuqHOH5YaGsK4RBdifqJuq5JvLrY5ro6Ctr0tEHvVWihzhfqtjbVGybon37SMT975qJbxfDhN1lTYqYQKlWHCLd5x3W6w0IXS/R1Gw1mrNjmZ6ZBqKkp6fqaS4BOS/edFuNZMTOH4LzdwiRIpQ4aZq5xIclBq/6wo25r02Y52CnzMyzTHwZ9w6BxoM6zr0QYqnHYq9ATTFKsBg5lpqC/LinxQeO9nKMGdn6bQMurkK/BZ8+E2qBbHXSmWZDDpj5cqmZNL9I8QuU1u5qYXEnTqAp9Em8usqcFmtRt+Qb90O7opx2hH9hJL7dWAniklvPTNIFXB9ddXZ0ZNXjgEGZuaRryYqHb8vM9zWGZY6HvyJ42ay4FpqlLzEqA38ypRUYzBU3dIcZpg36cR+aO0AFJi9FjeVpGhlnd2rmT5mvM+sX/8UKAK6646Jj5Mjx80Gpphc7npg6N9o7T4uayXC0F5IlFl2NKff48rxNVUFXy14sWWZl10F50nroSCZ3f9vhhDPTPzuDhJI23cbMXiAc9eDwVWZ9VbLcuSLI2i7FDtXQMtJO0Hj1+/vmZdR+H2/hD9ewh0VnZZqlIrY2b5c/zel1Ogi+oJVFtPmYHXcRB+6HbLLQ7TivzUxU0oVvq1VMebp3IpK0TfCmi+pi7aHtBllnCpfVyXzM9UNO9xZjzrWFaPi25jx7mKc+8utBLgLVJZZuKGtUl3vVxsd5s1vhPlpaUcG9wc7hBC3S7H9qonxqxMj/hl4CWG2rmQ2wH2kyzkBS13j3hbEVwwYp8TJjxYdoOWt8PnTui856FLwBPmfyT87oFk0y0ihGR2/JwayyqmU0bVUq/9uz7oM0fJ0sRLMVA3rlTjRyP4MWFc5bP0+1S7b4eqhctlbPzighJRzlqej6V28UOKffREt7HJKtEbms6fMiQi3Zya1j9bL8CtN9qx3cAfkF8/MT/tRZnEHiKCaZ79QyT2LaZqze5mV1uepvbUbeOHTP79Xh/5N7iYtpDi52xRZPhDTFHvG3p161WO20JV3M1alrMzPX+AuhUazshqot28uZYz45CZ5eeSljvnzXkLUSGCaZ2+2X8VpZ5s21t87itqbyHzvwSoZfpzfVwIEDv3MT9pvvMflO9eZOpvI3z4D4fsSZvVhM1cvaA5j4Em2eYnMlHNderzZfFpLrZqU4Xo9r0XURusbfXu1mWd8zyFmW1lR3IfPnhjFhOu8B6Zpgo7ta2NmtmGsEPH8KcNa9fXFZBw/LFsmWmQcQWar3xG/d77/Xblozx6r3gavO9IOfgASTmIlnMlzpsWGh58MMPD+U6gFi9gN64xOZfvtNHRtK1erM+LsLHAnBzfbFbZs89eAvFqRIm56hVgCw5X+pMmzbeucULRLTEYlVrK61u6SW5ckYnew7n8NkcPuZSaB1oEMcDNFcfy7iKx2Cum2NeqiuQmYELGGJOnRYCeCXAA4f0cRlRXYNyxVaf3TLHoOD/VB8ocg+PiHIPwGhxXk6OIWc2NMBJ1wa14pIm1A3svqPLWve8o9ctxHocLOibU3KYtTqgk5eXd933YJF7XGdbgXsozUecbp/mxoWi+voW6b4p5AoM6+S0GGcuQkTjqeCo7mt1fisXT8mZU2d4gGtbQYH3NBeWPvuXKzo5MxPFaelp1iIiL8jV1Fyqr6+/XE9uhoP9pqqWxhsQM85KS/O/IsmeU5R8UJWPJEq538G5zc5pRSPGtUM+t82rtbxiy5toePvBZd40gfKWm3yB3iAwtwatMP9S9guY/0UHg8V5VQpbHaU0hyk3e0oersxV51nxIK45+awP94tddmo130TO8PraWvj9hvnIS55WzojmI9hRcypRHbNVB221Pdc9CGqO38qTw5kZQrzc3RlYLaumxsDtuny5npu5Wi/k/0Lmf0esH4SQqsLOwGPj2VnuoWZvqTPa4mx5RoYCL4cfXqH3MaamRp0NKgJere01oqibr5TLnP99LqJ+uM4S64i+OvBOJ8f1AXK79EF44lLAGfLHJqSKbUByUw3LrwDoCsmrBVN9pIEOyJb53xH5wz2imp2mfxhCZqaF17e47KzsLOtHDsiWIPBytf8Hfykqb7rivWKWvJoauJroJmUk47iB5lk+P98jVf2ojHT75ziIH4wgpfyzHcRFRwmLfOE3Z0sebcqjqqq6QnJVpL3CYk1W5lkR/ZOBxE9SUT9FxfsTMyxlusSm+fzMFfHzeRyxD728/Eq5gOvvarI2z/p/l6GzijtKWg8AAAAASUVORK5CYII=">
+  <!-- Tipografías (Google Fonts): Fredoka = títulos redondeados · Nunito = texto · Anton = solo cifras -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <title>Dueto</title>
+
+  <style>
+    /* ═════════════ DUETO · tema oscuro violeta + lima ═════════════ */
+    :root {
+      --violeta: #7D51FE;
+      --violeta-2: #5B2EF0;
+      --violeta-claro: #A98BFF;
+      --lima: #AAFF00;
+      --lima-2: #7AB800;
+      --negro: #141414;
+      --fondo: #0D0D0D;
+      --tarjeta: #1B1B1B;
+      --tarjeta-2: #242424;
+      --texto: #FFFFFF;
+      --suave: #9A9A9F;
+      --linea: #2C2C2E;
+      --gasto: #FF5C7A;
+      --ingreso: #AAFF00;
+      --ana: #A98BFF;
+      --almu: #AAFF00;
+      --radio: 24px;
+      --titular: 'Fredoka', 'Nunito', ui-rounded, -apple-system, sans-serif;
+      --cifras: 'Anton', 'Impact', sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; min-height: 100%;
+      background: var(--fondo); color: var(--texto);
+      font-family: 'Nunito', ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px; line-height: 1.35;
+      -webkit-text-size-adjust: 100%;
+      overscroll-behavior-y: none;
+    }
+    button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+    /* Mínimo 16px en campos → Safari no hace zoom al tocarlos */
+    input, select, textarea { font: inherit; font-size: 16px !important; color: var(--texto); }
+    .num { font-variant-numeric: tabular-nums; }
+    .oculto { display: none !important; }
+
+    /* Degradado "malla" violeta → negro → lima (fondo de bloqueo y tarjeta principal) */
+    .malla, .tarjeta.malla {
+      background:
+        radial-gradient(120% 90% at 0% 100%, rgba(125,81,254,.95) 0%, rgba(125,81,254,0) 55%),
+        radial-gradient(90% 80% at 100% 0%, rgba(170,255,0,.85) 0%, rgba(170,255,0,0) 55%),
+        radial-gradient(70% 60% at 100% 100%, rgba(91,46,240,.9) 0%, rgba(91,46,240,0) 60%),
+        #0E0E10;
+    }
+
+    /* ───────────── Pantalla de PIN ───────────── */
+    #bloqueo {
+      position: fixed; inset: 0; z-index: 50;
+      color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: calc(var(--safe-top) + 24px) 24px calc(var(--safe-bottom) + 24px);
+    }
+    #bloqueo img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+    #bloqueo h1 { font-family: var(--titular); font-weight: 700; font-size: 46px; letter-spacing: -.01em; margin: 14px 0 0; line-height: 1; }
+    #bloqueo p { margin: 8px 0 0; opacity: .8; font-size: 15px; min-height: 20px; }
+    .puntos { display: flex; gap: 18px; margin: 26px 0 30px; }
+    .puntos span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); transition: all .15s; }
+    .puntos span.lleno { background: var(--lima); border-color: var(--lima); box-shadow: 0 0 12px rgba(170,255,0,.6); }
+    .puntos.error { animation: temblor .35s; }
+    @keyframes temblor { 25%{transform:translateX(-10px)} 50%{transform:translateX(10px)} 75%{transform:translateX(-6px)} }
+    .teclado { display: grid; grid-template-columns: repeat(3, 76px); gap: 16px 26px; }
+    .teclado button {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: rgba(255,255,255,.1); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      color: #fff; font-size: 30px; font-weight: 500;
+    }
+    .teclado button:active { background: var(--lima); color: var(--negro); }
+    .teclado button.vacio { background: none; pointer-events: none; }
+    .teclado button.borrar { background: none; font-size: 24px; }
+
+    /* ───────────── Cabecera ───────────── */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(13,13,13,.82); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      padding: calc(var(--safe-top) + 10px) 16px 12px;
+      border-bottom: 1px solid var(--linea);
+    }
+    .fila-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .titulo { display: flex; align-items: center; gap: 10px; }
+    .titulo img { width: 36px; height: 36px; border-radius: 10px; }
+    .titulo b { display: block; font-family: var(--titular); font-weight: 700; font-size: 24px; letter-spacing: -.01em; line-height: 1; }
+    .titulo small { color: var(--suave); font-size: 13px; }
+    #btnActualizar {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--lima); color: var(--negro);
+      padding: 9px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;
+    }
+    #btnActualizar:active { transform: scale(.96); }
+    #btnActualizar svg { width: 16px; height: 16px; }
+    #btnActualizar.girando svg { animation: girar .8s linear infinite; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+
+    .segmento { display: flex; background: var(--tarjeta-2); border-radius: 999px; padding: 4px; gap: 4px; }
+    header .segmento { margin-top: 12px; background: var(--tarjeta); }
+    .segmento button {
+      flex: 1; padding: 9px 6px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--suave);
+      transition: background .15s, color .15s;
+    }
+    .segmento button.activo { background: #fff; color: var(--negro); }
+    header .segmento button.activo[data-u="Ana"] { background: var(--violeta); color: #fff; }
+    header .segmento button.activo[data-u="Almu"] { background: var(--lima); color: var(--negro); }
+    .segmento button.activo[data-t="gasto"] { background: var(--gasto); color: #fff; }
+    .segmento button.activo[data-t="ingreso"] { background: var(--lima); color: var(--negro); }
+
+    /* ───────────── Contenido ───────────── */
+    main { padding: 16px 14px calc(var(--safe-bottom) + 100px); max-width: 560px; margin: 0 auto; }
+    .tarjeta {
+      background: var(--tarjeta); border-radius: var(--radio); padding: 16px;
+      border: 1px solid var(--linea); margin-bottom: 14px;
+    }
+    h2 { font-family: var(--titular); font-weight: 600; font-size: 21px; letter-spacing: -.01em; margin: 22px 4px 10px; color: #fff; }
+    h2:first-child { margin-top: 4px; }
+
+    /* Resumen */
+    .resumen { border: 0; padding: 20px; position: relative; overflow: hidden; }
+    .resumen .mes b { display: block; font-family: var(--titular); font-weight: 600; font-size: 24px; letter-spacing: -.01em; line-height: 1.1; }
+    .resumen .mes small { display: block; font-size: 13px; opacity: .8; margin-top: 2px; }
+    .balance { font-family: var(--cifras); font-weight: 400; font-size: 58px; line-height: 1; margin: 22px 0 4px; letter-spacing: .01em; }
+    .balance-lbl { opacity: .8; font-size: 13px; }
+    .tres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .tres div { background: rgba(10,10,12,.45); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 10px 12px; }
+    .tres small { display: block; opacity: .8; font-size: 12px; }
+    .tres b { font-family: var(--cifras); font-weight: 400; font-size: 22px; letter-spacing: .01em; }
+    .nota { font-size: 12px; opacity: .8; margin-top: 12px; }
+
+    .personas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .persona { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: var(--radio); padding: 14px; position: relative; overflow: hidden; }
+    .persona::before { content: ''; position: absolute; top: -40px; right: -40px; width: 110px; height: 110px; border-radius: 50%; background: var(--violeta); filter: blur(40px); opacity: .55; }
+    .persona.Almu::before { background: var(--lima); opacity: .35; }
+    .persona > * { position: relative; }
+    .persona h3 { margin: 0 0 10px; font-family: var(--titular); font-weight: 700; font-size: 24px; letter-spacing: -.01em; color: var(--ana); line-height: 1; }
+    .persona.Almu h3 { color: var(--almu); }
+    .persona dl { margin: 0; display: grid; grid-template-columns: 1fr; gap: 4px; }
+    .persona dt { font-size: 12px; color: var(--suave); }
+    .persona dd { margin: 0 0 6px; font-family: var(--cifras); font-weight: 400; font-size: 18px; letter-spacing: .01em; }
+    .persona dd small { font-family: 'Nunito', sans-serif; }
+    .persona dd.queda { font-family: var(--cifras); font-weight: 400; font-size: 26px; letter-spacing: .02em; }
+
+    .panel-fila { padding: 12px 0; border-bottom: 1px solid var(--linea); }
+    .panel-fila:first-child { padding-top: 2px; }
+    .panel-fila:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .panel-top { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
+    .panel-top b { white-space: nowrap; font-family: var(--cifras); font-weight: 400; font-size: 18px; letter-spacing: .01em; }
+    .barra { height: 8px; background: var(--tarjeta-2); border-radius: 99px; margin: 8px 0 5px; overflow: hidden; }
+    .barra i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--violeta), var(--lima)); }
+    .barra i.ojo { background: linear-gradient(90deg, var(--violeta), #FFC53D); }
+    .barra i.pasado { background: var(--gasto); }
+    .panel-sub { font-size: 12px; color: var(--suave); display: flex; justify-content: space-between; }
+
+    /* Lista de movimientos */
+    .mov { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--linea); }
+    .mov:first-child { padding-top: 2px; }
+    .mov:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .mov .ico { width: 42px; height: 42px; border-radius: 14px; background: var(--tarjeta-2); display: grid; place-items: center; font-size: 20px; flex: none; }
+    .mov .info { flex: 1; min-width: 0; }
+    .mov .info b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mov .info small { color: var(--suave); font-size: 12.5px; }
+    .mov .imp { font-family: var(--cifras); font-weight: 400; white-space: nowrap; font-size: 18px; letter-spacing: .01em; }
+    .mov .imp.pos { color: var(--lima); }
+    .chip { display: inline-block; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; margin-left: 4px; vertical-align: 1px; }
+    .chip.Ana { background: var(--violeta); color: #fff; } .chip.Almu { background: var(--lima); color: var(--negro); }
+    .btnBorrar { width: 36px; height: 36px; border-radius: 12px; color: var(--suave); display: grid; place-items: center; flex: none; }
+    .btnBorrar:active { background: rgba(255,92,122,.15); color: var(--gasto); }
+    .confirmar { display: flex; gap: 6px; flex: none; }
+    .confirmar button { padding: 8px 11px; border-radius: 99px; font-size: 14px; font-weight: 700; }
+    .confirmar .si { background: var(--gasto); color: #fff; }
+    .confirmar .no { background: var(--tarjeta-2); }
+    .vacio-lista { color: var(--suave); text-align: center; padding: 18px 0; }
+
+    /* Formulario */
+    label.campo { display: block; margin-top: 16px; }
+    label.campo > span { display: block; font-size: 13px; color: var(--suave); font-weight: 600; margin: 0 4px 6px; }
+    .control {
+      width: 100%; min-height: 52px; padding: 13px 16px; border-radius: 16px;
+      border: 1.5px solid var(--linea); background: var(--tarjeta-2); outline: none;
+      -webkit-appearance: none; appearance: none; color-scheme: dark;
+    }
+    .control:focus { border-color: var(--violeta); box-shadow: 0 0 0 4px rgba(125,81,254,.2); }
+    .control::placeholder { color: #66666B; }
+    select.control {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23AAFF00' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 16px center; padding-right: 38px;
+    }
+    select.control option, select.control optgroup { background: #1B1B1B; color: #fff; }
+    input[type="date"].control { display: block; line-height: 24px; text-align: left; }
+    input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+    input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+    .importe { position: relative; margin-top: 18px; }
+    .importe input {
+      width: 100%; border: 0; border-bottom: 2px solid var(--linea); background: none; outline: none;
+      font-family: var(--cifras); font-size: 64px !important; font-weight: 400; line-height: 1.1;
+      padding: 0 44px 6px 2px; letter-spacing: .01em; border-radius: 0; color: var(--gasto);
+    }
+    .importe input::placeholder { color: #3A3A3E; }
+    .importe input.ingreso { color: var(--lima); }
+    .importe input:focus { border-bottom-color: var(--violeta); }
+    .importe span { position: absolute; right: 4px; bottom: 16px; font-family: var(--cifras); font-size: 38px; color: var(--suave); }
+    .ayuda { font-size: 13px; color: var(--suave); margin: 8px 4px 0; }
+    .btnGuardar {
+      width: 100%; margin-top: 22px; padding: 17px; border-radius: 999px;
+      background: var(--gasto); color: #fff; font-weight: 800; font-size: 17px; letter-spacing: .01em;
+      box-shadow: 0 10px 28px rgba(255,92,122,.3);
+    }
+    .btnGuardar.ingreso { background: var(--lima); color: var(--negro); box-shadow: 0 10px 28px rgba(170,255,0,.25); }
+    .btnGuardar:disabled { opacity: .55; }
+    .btnGuardar:active { transform: scale(.985); }
+
+    .salir { display: block; margin: 10px auto 0; color: var(--suave); font-size: 14px; padding: 10px; }
+
+    /* ───────────── Barra inferior ───────────── */
+    nav {
+      position: fixed; left: 10px; right: 10px; bottom: calc(var(--safe-bottom) + 8px); z-index: 10;
+      background: rgba(27,27,27,.86); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      border: 1px solid var(--linea); border-radius: 999px;
+      display: flex; align-items: center; padding: 6px 8px; max-width: 540px; margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,.45);
+    }
+    nav button { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 10.5px; font-weight: 700; color: var(--suave); }
+    nav button svg { width: 23px; height: 23px; }
+    nav button.activo { color: var(--lima); }
+    nav .mas { flex: none; width: 56px; height: 56px; margin: 0 4px; border-radius: 50%; background: var(--lima); color: var(--negro); justify-content: center; box-shadow: 0 6px 20px rgba(170,255,0,.35); }
+    nav .mas svg { width: 28px; height: 28px; }
+    nav .mas.activo { color: var(--negro); background: #fff; }
+
+    /* ───────────── Aviso flotante ───────────── */
+    #toast {
+      position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 96px); z-index: 60;
+      transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      background: #fff; color: var(--negro); font-weight: 700; padding: 12px 18px; border-radius: 999px; font-size: 15px;
+      max-width: calc(100% - 32px); text-align: center; transition: all .25s; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    }
+    #toast.ver { opacity: 1; transform: translate(-50%, 0); }
+    #toast.error { background: var(--gasto); color: #fff; }
+
+    .cargando { text-align: center; color: var(--suave); padding: 40px 0; }
+
+    /* ───────────── Sueldos y Ajustes ───────────── */
+    .explica { font-size: 14px; color: var(--suave); margin: 0 4px 14px; }
+    .mesSueldo { padding: 0; overflow: hidden; }
+    .mesSueldo.abierto { border-color: var(--violeta); }
+    .mesSueldo > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 15px 16px; text-align: left; }
+    .mesSueldo > button b { font-family: var(--titular); font-weight: 600; font-size: 19px; letter-spacing: -.01em; }
+    .mesSueldo > button small { display: block; color: var(--suave); font-size: 13px; margin-top: 3px; }
+    .mesSueldo .flecha { color: var(--lima); transition: transform .2s; flex: none; }
+    .mesSueldo.abierto .flecha { transform: rotate(180deg); }
+    .mesSueldo .cuerpo { padding: 0 16px 16px; border-top: 1px solid var(--linea); }
+    .etiqueta { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: var(--lima); color: var(--negro); margin-left: 8px; vertical-align: 4px; }
+    .ok { color: var(--lima); font-weight: 700; }
+    .pend { color: #FFC53D; font-weight: 700; }
+    .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .dos h4 { margin: 14px 0 0; font-family: var(--titular); font-weight: 700; font-size: 19px; }
+    .dos h4.Ana { color: var(--ana); } .dos h4.Almu { color: var(--almu); }
+    .campo.mini { margin-top: 8px; }
+    .campo.mini > span { font-size: 12px; margin-bottom: 4px; }
+    .control.euro { padding-right: 30px; }
+    .conEuro { position: relative; }
+    .conEuro::after { content: attr(data-sufijo); position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--suave); font-weight: 600; pointer-events: none; }
+    .btnSec { width: 100%; margin-top: 14px; padding: 15px; border-radius: 999px; background: var(--lima); color: var(--negro); font-weight: 800; font-size: 16px; }
+    .btnSec:disabled { opacity: .55; }
+    .btnSec:active { transform: scale(.985); }
+    .filaAjuste { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+    .filaAjuste:first-child { padding-top: 0; }
+    .filaAjuste:last-child { border-bottom: 0; padding-bottom: 0; }
+    .filaAjuste > span { font-size: 15px; flex: 1; }
+    .filaAjuste > span small { display: block; color: var(--suave); font-size: 12px; }
+    .filaAjuste .conEuro { width: 130px; flex: none; }
+    .filaAjuste .control { min-height: 44px; padding: 9px 12px; text-align: right; padding-right: 30px; border-radius: 14px; }
+    .auto { font-weight: 800; padding-right: 4px; color: var(--lima); }
+    .auto.mal { color: var(--gasto); }
+  </style>
+</head>
+<body>
+
+  <!-- ═════════════ PANTALLA DE PIN ═════════════ -->
+  <div id="bloqueo" class="malla">
+    <img alt="" data-icono>
+    <h1>dueto</h1>
+    <p id="pinMsg">Introduce el PIN</p>
+    <div class="puntos" id="puntos"><span></span><span></span><span></span><span></span></div>
+    <div class="teclado" id="teclado">
+      <button>1</button><button>2</button><button>3</button>
+      <button>4</button><button>5</button><button>6</button>
+      <button>7</button><button>8</button><button>9</button>
+      <button class="vacio"></button><button>0</button><button class="borrar" aria-label="Borrar">⌫</button>
+    </div>
+  </div>
+
+  <!-- ═════════════ APP ═════════════ -->
+  <div id="app" class="oculto">
+    <header>
+      <div class="fila-cab">
+        <div class="titulo">
+          <img alt="" data-icono>
+          <div><b>dueto</b><small id="cabMes">—</small></div>
+        </div>
+        <button id="btnActualizar" aria-label="Actualizar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          Actualizar
+        </button>
+      </div>
+      <!-- Selector rápido de quién registra -->
+      <div class="segmento" id="selUsuario">
+        <button data-u="Ana">🙋‍♀️ Ana</button>
+        <button data-u="Almu">🙋‍♀️ Almu</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ───── Vista RESUMEN ───── -->
+      <section id="vResumen">
+        <div id="resumenCont"><div class="cargando">Cargando…</div></div>
+      </section>
+
+      <!-- ───── Vista AÑADIR ───── -->
+      <section id="vAnadir" class="oculto">
+        <div class="tarjeta">
+          <div class="segmento" id="selTipo">
+            <button data-t="gasto" class="activo">− Gasto</button>
+            <button data-t="ingreso">+ Ingreso</button>
+          </div>
+
+          <div class="importe">
+            <input id="fImporte" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Importe">
+            <span>€</span>
+          </div>
+
+          <label class="campo" id="campoPara">
+            <span>¿De quién es el gasto?</span>
+            <div class="segmento" id="selPara">
+              <button data-p="comun" class="activo">👥 Común</button>
+              <button data-p="mio" id="btnMio">👤 Solo de Ana</button>
+            </div>
+          </label>
+
+          <label class="campo">
+            <span>Categoría</span>
+            <select id="fCategoria" class="control"></select>
+          </label>
+          <p class="ayuda" id="ayudaCat"></p>
+
+          <label class="campo">
+            <span>Fecha</span>
+            <input id="fFecha" type="date" class="control">
+          </label>
+
+          <label class="campo" id="campoConcepto">
+            <span>Concepto / nota</span>
+            <input id="fConcepto" type="text" class="control" maxlength="120" placeholder="Ej.: Mercadona, gasolina…" autocomplete="off" enterkeyhint="done">
+          </label>
+
+          <button class="btnGuardar" id="btnGuardar">Guardar gasto</button>
+        </div>
+      </section>
+
+      <!-- ───── Vista SUELDOS ───── -->
+      <section id="vSueldos" class="oculto"><div id="sueldosCont"></div></section>
+
+      <!-- ───── Vista AJUSTES ───── -->
+      <section id="vAjustes" class="oculto">
+        <div id="ajustesCont"></div>
+        <button class="salir" id="btnSalir">Cerrar sesión en este iPhone</button>
+      </section>
+    </main>
+
+    <nav>
+      <button data-v="vResumen" class="activo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        Resumen
+      </button>
+      <button data-v="vMovs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        Movimientos
+      </button>
+      <button data-v="vAnadir" class="mas" aria-label="Añadir">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button data-v="vSueldos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M16 15h2"/></svg>
+        Sueldos
+      </button>
+      <button data-v="vAjustes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+        Ajustes
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   ESTADO Y UTILIDADES
+   ════════════════════════════════════════════════════════════════ */
+var CAT_SUELDO = '__SUELDO__';
+var LS = {                                  // localStorage protegido (por si Safari lo bloquea)
+  get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+var estado = {
+  token: LS.get('fin_token'),
+  usuario: LS.get('fin_usuario') || 'Ana',
+  tipo: 'gasto',
+  para: 'comun',
+  datos: null,
+  vista: 'vResumen',
+  borrando: null,
+  mesAbierto: null,   // mes desplegado en Sueldos
+  editando: false     // hay cambios sin guardar en Sueldos/Ajustes → no repintar encima
+};
+var $ = function (id) { return document.getElementById(id); };
+
+/** Llama a una función de Codigo.gs y devuelve una Promesa. */
+function api(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (ok, ko) {
+    var r = google.script.run.withSuccessHandler(ok).withFailureHandler(ko);
+    r[fn].apply(r, args);
+  });
+}
+
+function eur(n) {
+  var s = Math.abs(n).toFixed(2).split('.');
+  s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return (n < 0 ? '−' : '') + s[0] + ',' + s[1] + ' €';
+}
+function esc(t) {
+  return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function hoyISO() {
+  var d = new Date();
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function emojiDe(cat) {
+  var m = String(cat).match(/^(\p{Extended_Pictographic}️?)/u);
+  return m ? m[1] : '•';
+}
+function sinEmoji(cat) { return String(cat).replace(/^\S+\s/, ''); }
+
+var toastT;
+function aviso(msg, error) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.className = 'ver' + (error ? ' error' : '');
+  clearTimeout(toastT);
+  toastT = setTimeout(function () { t.className = error ? 'error' : ''; }, error ? 4000 : 2400);
+}
+function errorTexto(e) { return (e && e.message) ? e.message.replace(/^Error:\s*/, '') : String(e); }
+function manejarError(e) {
+  var m = errorTexto(e);
+  if (m.indexOf('SESION_CADUCADA') >= 0) { cerrarSesion('Sesión caducada. Vuelve a meter el PIN'); return; }
+  aviso(m, true);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   PIN
+   ════════════════════════════════════════════════════════════════ */
+var pin = '';
+function pintarPuntos() {
+  var s = $('puntos').children;
+  for (var i = 0; i < 4; i++) s[i].className = i < pin.length ? 'lleno' : '';
+}
+$('teclado').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button');
+  if (!b || b.classList.contains('vacio') || pin === null) return;
+  if (b.classList.contains('borrar')) pin = pin.slice(0, -1);
+  else if (pin.length < 4) pin += b.textContent.trim();
+  pintarPuntos();
+  if (pin.length === 4) comprobarPin();
+});
+function comprobarPin() {
+  var intento = pin; pin = null;                // bloquea el teclado mientras valida
+  $('pinMsg').textContent = 'Comprobando…';
+  api('login', intento).then(function (r) {
+    estado.token = r.token;
+    LS.set('fin_token', r.token);               // la sesión queda guardada en este iPhone
+    pin = '';
+    entrar();
+  }).catch(function (e) {
+    pin = '';
+    pintarPuntos();
+    $('pinMsg').textContent = errorTexto(e);
+    var p = $('puntos'); p.classList.remove('error'); void p.offsetWidth; p.classList.add('error');
+  });
+}
+function cerrarSesion(msg) {
+  estado.token = null; LS.del('fin_token');
+  pin = ''; pintarPuntos();
+  $('pinMsg').textContent = msg || 'Introduce el PIN';
+  $('app').classList.add('oculto');
+  $('bloqueo').classList.remove('oculto');
+}
+function entrar() {
+  $('bloqueo').classList.add('oculto');
+  $('app').classList.remove('oculto');
+  cargar();
+}
+
+/* ════════════════════════════════════════════════════════════════
+   CARGA DE DATOS
+   ════════════════════════════════════════════════════════════════ */
+function cargar(silencioso) {
+  var b = $('btnActualizar'); b.classList.add('girando'); b.disabled = true;
+  return api('getDatos', estado.token).then(function (d) {
+    aplicarDatos(d);
+    if (!silencioso) aviso('Actualizado ' + d.actualizado);
+  }).catch(manejarError).then(function () { b.classList.remove('girando'); b.disabled = false; });
+}
+function aplicarDatos(d) {
+  estado.datos = d;
+  estado.borrando = null;
+  $('cabMes').textContent = d.mes.nombre;
+  rellenarCategorias();
+  pintarResumen();
+  if (!estado.editando) { pintarSueldos(); pintarAjustes(); }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   VISTA RESUMEN + MOVIMIENTOS
+   ════════════════════════════════════════════════════════════════ */
+function pintarResumen() {
+  var d = estado.datos; if (!d) return;
+  var r = d.resumen, h = '';
+
+  if (estado.vista === 'vResumen') {
+    h += '<div class="tarjeta resumen malla">' +
+      '<div class="mes"><b>' + esc(d.mes.nombre) + '</b><small>' + esc(d.mes.rango) + ' · quedan ' + d.mes.diasQuedan + ' días</small></div>' +
+      '<div class="balance num">' + eur(r.balance) + '</div><div class="balance-lbl">Balance del mes</div>' +
+      '<div class="tres">' +
+        '<div><small>Total ingresos</small><b class="num">' + eur(r.ingresos) + '</b></div>' +
+        '<div><small>Total gastos</small><b class="num">' + eur(r.gastos) + '</b></div>' +
+      '</div>' +
+      '<div class="nota">' +
+        (r.devoluciones ? 'Ingresos = sueldos ' + eur(r.sueldos) + ' + devoluciones ' + eur(r.devoluciones) + '. ' : '') +
+        (r.fijosSinApuntar ? 'Gastos incluye ' + eur(r.fijosSinApuntar) + ' de fijos que la hoja cuenta solos.' : '') +
+      '</div></div>';
+
+    h += '<h2>Ana vs. Almu</h2><div class="personas">';
+    d.personas.forEach(function (p) {
+      h += '<div class="persona ' + esc(p.nombre) + '"><h3>' + esc(p.nombre) + '</h3><dl>' +
+        '<dt>Sueldo' + (p.sueldoEsPrevision ? ' (previsión)' : '') + '</dt><dd class="num">' + eur(p.sueldo) + '</dd>' +
+        '<dt>Aporta a la común</dt><dd class="num">' + eur(p.transferencia) + '</dd>' +
+        '<dt>Ocio propio gastado</dt><dd class="num">' + eur(p.ocioGastado) + ' <small style="color:var(--suave);font-weight:500">/ ' + eur(p.ocioPresupuesto) + '</small></dd>' +
+        '<dt>Le queda</dt><dd class="num queda" style="color:' + (p.ocioQueda < 0 ? 'var(--gasto)' : 'var(--ingreso)') + '">' + eur(p.ocioQueda) + '</dd>' +
+        '<dt>Apuntado desde la app</dt><dd class="num">' + eur(p.apuntadoApp) + '</dd>' +
+      '</dl></div>';
+    });
+    h += '</div>';
+
+    h += '<h2>Lo que os queda</h2><div class="tarjeta">';
+    d.panel.forEach(function (f) {
+      var cls = f.queda < 0 ? 'pasado' : (f.pct >= 0.85 ? 'ojo' : '');
+      h += '<div class="panel-fila"><div class="panel-top"><span>' + esc(f.nombre) + '</span>' +
+        '<b class="num" style="color:' + (f.queda < 0 ? 'var(--gasto)' : 'inherit') + '">' + eur(f.queda) + '</b></div>' +
+        '<div class="barra"><i class="' + cls + '" style="width:' + Math.min(f.pct, 1) * 100 + '%"></i></div>' +
+        '<div class="panel-sub num"><span>' + eur(f.gastado) + ' de ' + eur(f.presupuesto) + '</span><span>' + eur(f.alDia) + ' /día</span></div></div>';
+    });
+    h += '</div>';
+  }
+
+  h += '<h2>Últimos ' + d.ultimos.length + ' movimientos</h2><div class="tarjeta">' + listaMovimientos() + '</div>';
+  $('resumenCont').innerHTML = h;
+}
+
+function listaMovimientos() {
+  var d = estado.datos;
+  if (!d.ultimos.length) return '<div class="vacio-lista">Todavía no hay movimientos.</div>';
+  return d.ultimos.map(function (m) {
+    var pos = m.importe < 0;                    // negativo en la hoja = devolución/ingreso
+    var quien = m.quien.indexOf('Conjunto') >= 0 ? 'Común' : sinEmoji(m.quien);
+    var derecha = estado.borrando === m.fila
+      ? '<div class="confirmar"><button class="si" data-borrar-si="' + m.fila + '">Borrar</button><button class="no" data-borrar-no>No</button></div>'
+      : '<button class="btnBorrar" data-borrar="' + m.fila + '" aria-label="Borrar">' +
+          '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>';
+    return '<div class="mov"><div class="ico">' + emojiDe(m.categoria) + '</div>' +
+      '<div class="info"><b>' + esc(m.concepto || sinEmoji(m.categoria)) + '</b>' +
+      '<small>' + esc(m.fecha) + ' · ' + esc(sinEmoji(m.categoria)) + ' · ' + esc(quien) +
+      (m.autor ? '<span class="chip ' + esc(m.autor) + '">' + esc(m.autor) + '</span>' : '') + '</small></div>' +
+      '<div class="imp num ' + (pos ? 'pos' : '') + '">' + (m.sinImporte ? '—' : (pos ? '+' : '−') + eur(Math.abs(m.importe))) + '</div>' +
+      derecha + '</div>';
+  }).join('');
+}
+
+// Borrar: primer toque muestra "Borrar / No"; el segundo confirma.
+$('resumenCont').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-borrar')) { estado.borrando = +b.getAttribute('data-borrar'); pintarResumen(); }
+  else if (b.hasAttribute('data-borrar-no')) { estado.borrando = null; pintarResumen(); }
+  else if (b.hasAttribute('data-borrar-si')) {
+    var fila = +b.getAttribute('data-borrar-si');
+    var mov = estado.datos.ultimos.filter(function (m) { return m.fila === fila; })[0];
+    b.disabled = true; b.textContent = '…';
+    api('deleteMovimiento', estado.token, fila, mov.firma)
+      .then(function (d) { aplicarDatos(d); aviso('🗑️ ' + d.mensaje); })
+      .catch(function (e) { estado.borrando = null; pintarResumen(); manejarError(e); });
+  }
+});
+
+/* ════════════════════════════════════════════════════════════════
+   VISTA AÑADIR
+   ════════════════════════════════════════════════════════════════ */
+function rellenarCategorias() {
+  var d = estado.datos; if (!d) return;
+  var sel = $('fCategoria'), previa = sel.value, h = '';
+  if (estado.tipo === 'ingreso') {
+    h += '<option value="' + CAT_SUELDO + '">💼 Sueldo del mes (' + esc(estado.usuario) + ')</option>';
+    h += '<optgroup label="Devolución / reembolso en…">';
+    d.categorias.forEach(function (c) { h += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; });
+    h += '</optgroup>';
+  } else {
+    d.categorias.forEach(function (c) { h += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; });
+  }
+  sel.innerHTML = h;
+  if (previa && sel.querySelector('option[value="' + CSS.escape(previa) + '"]')) sel.value = previa;
+  actualizarFormulario();
+}
+
+function actualizarFormulario() {
+  var ingreso = estado.tipo === 'ingreso';
+  var sueldo = ingreso && $('fCategoria').value === CAT_SUELDO;
+  $('fImporte').classList.toggle('ingreso', ingreso);
+  $('btnGuardar').classList.toggle('ingreso', ingreso);
+  $('btnGuardar').textContent = sueldo ? 'Guardar sueldo de ' + estado.usuario : (ingreso ? 'Guardar ingreso' : 'Guardar gasto');
+  $('campoPara').classList.toggle('oculto', sueldo);
+  $('campoConcepto').classList.toggle('oculto', sueldo);
+  $('campoPara').querySelector('span').textContent = ingreso ? '¿De quién es la devolución?' : '¿De quién es el gasto?';
+  $('btnMio').textContent = '👤 Solo de ' + estado.usuario;
+  $('ayudaCat').textContent = sueldo
+    ? 'Se guarda como sueldo REAL de ' + estado.usuario + ' en la pestaña Ingresos, en el mes que corresponda a la fecha (sustituye al que hubiera).'
+    : (ingreso ? 'Se apunta en Movimientos con importe negativo (como una devolución), así descuenta de esa categoría.' : '');
+}
+
+function marcar(cont, attr, valor) {
+  Array.prototype.forEach.call($(cont).querySelectorAll('button'), function (b) {
+    b.classList.toggle('activo', b.getAttribute(attr) === valor);
+  });
+}
+
+$('selTipo').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  estado.tipo = b.getAttribute('data-t');
+  marcar('selTipo', 'data-t', estado.tipo);
+  $('fCategoria').value = '';                   // al cambiar de tipo, empieza por la primera opción
+  rellenarCategorias();
+});
+$('selPara').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  estado.para = b.getAttribute('data-p');
+  marcar('selPara', 'data-p', estado.para);
+});
+$('fCategoria').addEventListener('change', actualizarFormulario);
+$('fConcepto').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); this.blur(); } });
+
+$('btnGuardar').addEventListener('click', function () {
+  var importe = $('fImporte').value.trim();
+  var num = parseFloat(importe.indexOf(',') >= 0 ? importe.replace(/\./g, '').replace(',', '.') : importe);
+  if (!(num > 0)) { aviso('Pon un importe', true); $('fImporte').focus(); return; }
+  if (!$('fFecha').value) { aviso('Pon una fecha', true); return; }
+  var btn = this, texto = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Guardando…';
+  document.activeElement && document.activeElement.blur();
+  api('addMovimiento', estado.token, {
+    tipo: estado.tipo,
+    usuario: estado.usuario,
+    importe: importe,
+    categoria: $('fCategoria').value,
+    paraQuien: estado.para,
+    fecha: $('fFecha').value,
+    concepto: $('fConcepto').value
+  }).then(function (d) {
+    aplicarDatos(d);
+    aviso('✅ ' + d.mensaje);
+    $('fImporte').value = ''; $('fConcepto').value = '';
+    $('fFecha').value = hoyISO();
+  }).catch(manejarError).then(function () { btn.disabled = false; btn.textContent = texto; actualizarFormulario(); });
+});
+
+$('btnSalir').addEventListener('click', function () { cerrarSesion(); });
+
+/* ════════════════════════════════════════════════════════════════
+   VISTA SUELDOS  (pestaña Ingresos: previsión C/D y cobrado REAL E/F)
+   ════════════════════════════════════════════════════════════════ */
+function numTxt(n) { return n === '' || n == null ? '' : String(n).replace('.', ','); }
+function campoEuro(id, valor, placeholder) {
+  return '<div class="conEuro" data-sufijo="€"><input class="control euro num" inputmode="decimal" autocomplete="off" id="' + id +
+    '" value="' + esc(numTxt(valor)) + '" placeholder="' + esc(placeholder || '') + '"></div>';
+}
+
+function pintarSueldos() {
+  var d = estado.datos; if (!d) return;
+  if (estado.mesAbierto == null) estado.mesAbierto = d.mes.clave;
+  var dia = d.ajustes.diaInicio;
+  var h = '<p class="explica">' + (dia > 1
+    ? 'Lo que cobréis a partir del día ' + dia + ' cuenta para el mes siguiente (el sueldo del 28 de diciembre es el de enero).'
+    : 'Cada sueldo cuenta para el mes en que lo cobráis.') +
+    ' Si dejáis «Cobrado» vacío, la hoja usa la previsión.</p>';
+
+  d.sueldos.forEach(function (m) {
+    var abierto = m.clave === estado.mesAbierto;
+    var estadoP = function (real) { return real === '' ? '<span class="pend">previsto</span>' : '<span class="ok">✓ cobrado</span>'; };
+    h += '<div class="tarjeta mesSueldo' + (abierto ? ' abierto' : '') + '">' +
+      '<button data-mes="' + m.clave + '"><div><b>' + esc(m.nombre) + '</b>' +
+        (m.clave === d.mes.clave ? '<span class="etiqueta">este mes</span>' : '') +
+        '<small class="num">Ana ' + eur(m.Ana) + ' ' + estadoP(m.realAna) + ' · Almu ' + eur(m.Almu) + ' ' + estadoP(m.realAlmu) + '</small></div>' +
+        '<svg class="flecha" width="14" height="9" viewBox="0 0 14 9"><path d="M1 1l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>';
+    if (abierto) {
+      h += '<div class="cuerpo"><div class="dos">' +
+        '<div><h4 class="Ana">Ana</h4>' +
+          '<label class="campo mini"><span>Cobrado (real)</span>' + campoEuro('sRealAna', m.realAna, 'Sin cobrar') + '</label>' +
+          '<label class="campo mini"><span>Previsión</span>' + campoEuro('sPrevAna', m.prevAna) + '</label></div>' +
+        '<div><h4 class="Almu">Almu</h4>' +
+          '<label class="campo mini"><span>Cobrado (real)</span>' + campoEuro('sRealAlmu', m.realAlmu, 'Sin cobrar') + '</label>' +
+          '<label class="campo mini"><span>Previsión</span>' + campoEuro('sPrevAlmu', m.prevAlmu) + '</label></div>' +
+        '</div><button class="btnSec" data-guardar-mes="' + m.clave + '">Guardar ' + esc(m.nombre) + '</button></div>';
+    }
+    h += '</div>';
+  });
+  $('sueldosCont').innerHTML = h;
+}
+
+$('sueldosCont').addEventListener('input', function () { estado.editando = true; });
+$('sueldosCont').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  if (b.hasAttribute('data-mes')) {
+    var c = +b.getAttribute('data-mes');
+    estado.mesAbierto = estado.mesAbierto === c ? -1 : c;
+    estado.editando = false;
+    pintarSueldos();
+  } else if (b.hasAttribute('data-guardar-mes')) {
+    b.disabled = true; b.textContent = 'Guardando…';
+    api('guardarSueldos', estado.token, {
+      clave: +b.getAttribute('data-guardar-mes'),
+      realAna: $('sRealAna').value, prevAna: $('sPrevAna').value,
+      realAlmu: $('sRealAlmu').value, prevAlmu: $('sPrevAlmu').value
+    }).then(function (d) { estado.editando = false; aplicarDatos(d); aviso('✅ ' + d.mensaje); })
+      .catch(function (e) { b.disabled = false; b.textContent = 'Guardar'; manejarError(e); });
+  }
+});
+
+/* ════════════════════════════════════════════════════════════════
+   VISTA AJUSTES  (celdas amarillas de la pestaña Presupuesto)
+   ════════════════════════════════════════════════════════════════ */
+function filaAjuste(id, etiqueta, sub, valor, sufijo) {
+  return '<div class="filaAjuste"><span>' + esc(etiqueta) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+    '<div class="conEuro" data-sufijo="' + (sufijo || '€') + '"><input class="control num" inputmode="decimal" autocomplete="off" id="' + id + '" value="' + esc(numTxt(valor)) + '"></div></div>';
+}
+function pct(n) { return Math.round(n * 1000) / 10; }
+
+function pintarAjustes() {
+  var d = estado.datos; if (!d) return;
+  var a = d.ajustes, h = '';
+  h += '<h2>Presupuesto de gastos comunes (al mes)</h2><div class="tarjeta">';
+  a.cats.forEach(function (c) { h += filaAjuste('aCat' + c.fila, c.nombre, c.tipo, c.presupuesto); });
+  h += '</div>';
+
+  h += '<h2>Reparto del dinero libre</h2><div class="tarjeta">' +
+    filaAjuste('aPctAhorro', 'Ahorro común', 'Hucha de las dos', pct(a.pctAhorroComun), '%') +
+    filaAjuste('aPctPareja', 'Ocio en pareja', '', pct(a.pctOcioPareja), '%') +
+    filaAjuste('aPctInd', 'Ocio individual', 'Para cada una, según sueldo', pct(a.pctOcioInd), '%') +
+    '<div class="filaAjuste"><span>Ahorro personal<small>Lo que sobra hasta el 100 % (automático)</small></span><b class="auto num" id="aPctPers"></b></div>' +
+    '</div>';
+
+  h += '<h2>Otros ajustes</h2><div class="tarjeta">' +
+    filaAjuste('aCarne', 'Carne', 'La paga solo Almu', a.carne) +
+    filaAjuste('aTicket', 'Ticket restaurante', 'Extra para citas', a.ticket) +
+    filaAjuste('aDia', 'El mes empieza el día', '1 = mes natural', a.diaInicio, ' ') +
+    '</div>';
+
+  h += '<h2>Ahorro que ya teníais</h2><div class="tarjeta">' +
+    filaAjuste('aAhComun', 'Ahorro común acumulado', '', a.ahorroComunAcum) +
+    filaAjuste('aAhAna', 'Ahorro personal Ana', '', a.ahorroAnaAcum) +
+    filaAjuste('aAhAlmu', 'Ahorro personal Almu', '', a.ahorroAlmuAcum) +
+    '</div>' +
+    '<button class="btnSec" id="btnGuardarAjustes">Guardar ajustes</button>';
+  $('ajustesCont').innerHTML = h;
+  calcularPctPersonal();
+}
+
+function leerNum(id) {
+  var v = $(id).value.trim();
+  return parseFloat(v.indexOf(',') >= 0 ? v.replace(/\./g, '').replace(',', '.') : v) || 0;
+}
+function calcularPctPersonal() {
+  var resto = 100 - leerNum('aPctAhorro') - leerNum('aPctPareja') - leerNum('aPctInd');
+  var el = $('aPctPers');
+  el.textContent = (Math.round(resto * 10) / 10).toString().replace('.', ',') + ' %';
+  el.classList.toggle('mal', resto < 0);
+}
+
+$('ajustesCont').addEventListener('input', function (ev) {
+  estado.editando = true;
+  if (/^aPct/.test(ev.target.id)) calcularPctPersonal();
+});
+$('ajustesCont').addEventListener('click', function (ev) {
+  var b = ev.target.closest('#btnGuardarAjustes'); if (!b) return;
+  var presupuestos = {};
+  estado.datos.ajustes.cats.forEach(function (c) { presupuestos[c.fila] = $('aCat' + c.fila).value; });
+  b.disabled = true; b.textContent = 'Guardando…';
+  api('guardarAjustes', estado.token, {
+    carne: $('aCarne').value, ticket: $('aTicket').value, diaInicio: $('aDia').value,
+    ahorroComunAcum: $('aAhComun').value, ahorroAnaAcum: $('aAhAna').value, ahorroAlmuAcum: $('aAhAlmu').value,
+    pctAhorroComun: $('aPctAhorro').value, pctOcioPareja: $('aPctPareja').value, pctOcioInd: $('aPctInd').value,
+    presupuestos: presupuestos
+  }).then(function (d) { estado.editando = false; aplicarDatos(d); aviso('✅ ' + d.mensaje); })
+    .catch(function (e) { b.disabled = false; b.textContent = 'Guardar ajustes'; manejarError(e); });
+});
+
+/* ════════════════════════════════════════════════════════════════
+   CABECERA, PESTAÑAS E INICIO
+   ════════════════════════════════════════════════════════════════ */
+function ponerUsuario(u) {
+  estado.usuario = u; LS.set('fin_usuario', u);
+  marcar('selUsuario', 'data-u', u);
+  if (estado.datos) rellenarCategorias(); else actualizarFormulario();
+}
+$('selUsuario').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (b) ponerUsuario(b.getAttribute('data-u'));
+});
+$('btnActualizar').addEventListener('click', function () { cargar(); });
+
+document.querySelector('nav').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  var v = b.getAttribute('data-v');
+  estado.vista = v;
+  marcar('selUsuario', 'data-u', estado.usuario);
+  Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (x) { x.classList.toggle('activo', x === b); });
+  $('vAnadir').classList.toggle('oculto', v !== 'vAnadir');
+  $('vSueldos').classList.toggle('oculto', v !== 'vSueldos');
+  $('vAjustes').classList.toggle('oculto', v !== 'vAjustes');
+  $('vResumen').classList.toggle('oculto', v !== 'vResumen' && v !== 'vMovs');
+  // Al cambiar de pestaña se descartan cambios sin guardar y se repinta con datos frescos
+  estado.editando = false;
+  pintarResumen(); pintarSueldos(); pintarAjustes();
+  window.scrollTo(0, 0);
+  if (v === 'vAnadir') setTimeout(function () { $('fImporte').focus(); }, 150);
+});
+
+// Al volver a la app (desde otra app o la pantalla de inicio) refresca solo
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden && estado.token && estado.datos) cargar(true);
+});
+
+// Inicio
+// El icono está una sola vez (en <link rel="apple-touch-icon">) y se reutiliza en las imágenes
+Array.prototype.forEach.call(document.querySelectorAll('img[data-icono]'), function (i) {
+  i.src = document.querySelector('link[rel="apple-touch-icon"]').href;
+});
+$('fFecha').value = hoyISO();
+ponerUsuario(estado.usuario);
+if (estado.token) entrar();
+</script>
+</body>
+</html>
