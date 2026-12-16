@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Dueto">
   <meta name="theme-color" content="#0D0D0D">
@@ -18,11 +17,12 @@
       height: 100%;
       background-color: #0D0D0D;
       overflow: hidden;
-      position: fixed;
-      inset: 0;
     }
     body {
+      position: fixed;
+      inset: 0;
       padding-top: env(safe-area-inset-top);
+      padding-bottom: 0;
     }
     iframe {
       display: block;
