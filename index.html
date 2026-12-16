@@ -1,11 +1,4 @@
 <!DOCTYPE html>
-<!--
-  ENVOLTORIO OPCIONAL (recomendado para iPhone)
-  Apps Script no deja poner el icono ni el título de la pantalla de inicio en su página.
-  Esta página mínima, alojada gratis en GitHub Pages junto a "icono.png", sí lo permite:
-  muestra vuestra app de Apps Script dentro a pantalla completa.
-  ➜ Sustituye https://script.google.com/macros/s/AKfycbzS4DgRzskrcnJ54sET1APIibsuA5FiZRFMO35j3ppfhQjTtahq4F2m5A5H7cmJ_K7bXA/exec /exec de la implementación.
--->
 <html lang="es">
 <head>
   <meta charset="utf-8">
@@ -20,8 +13,6 @@
   <title>Dueto</title>
   <style>
     html, body { margin: 0; height: 100%; background: #0D0D0D; overflow: hidden; }
-    /* Dentro de un iframe iOS no pasa las "safe areas", así que las aplica este envoltorio:
-       con el mismo negro de la app arriba (Dynamic Island / notch) y abajo. */
     body {
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
@@ -32,6 +23,6 @@
   </style>
 </head>
 <body>
-  <iframe src="PEGA_AQUI_TU_URL" allow="clipboard-write"></iframe>
+  <iframe src="https://script.google.com/macros/s/AKfycbzS4DgRzskrcnJ54sET1APIibsuA5FiZRFMO35j3ppfhQjTtahq4F2m5A5H7cmJ_K7bXA/exec" allow="clipboard-write"></iframe>
 </body>
 </html>
